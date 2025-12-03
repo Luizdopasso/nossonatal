@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festa de Natal - Escola José Mariano Beck</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #ffebee 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Neve caindo */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            z-index: 9999;
+            color: #c8e6c9;
+            font-size: 1em;
+            animation: fall linear infinite;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        /* Container principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2e7d32;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .school-name {
+            color: #c62828;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Info da festa */
+        .event-info {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-item {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #66bb6a 0%, #ef5350 100%);
+            border-radius: 15px;
+            color: white;
+        }
+
+        .info-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .info-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        /* Sobre a campanha */
+        .about-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-section h2 {
+            color: #2e7d32;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .about-section p {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .about-section ul {
+            margin: 20px 0 20px 40px;
+            color: #333;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        /* Dados PIX */
+        .pix-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .pix-section h2 {
+            color: #2e7d32;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .pix-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .pix-item {
+            background: #f1f8e9;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #66bb6a;
+        }
+
+        .pix-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .pix-value {
+            color: #333;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        /* Formulário de doação */
+        .donation-form {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .donation-form h2 {
+            color: #2e7d32;
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .form-note {
+            text-align: center;
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #c8e6c9;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #66bb6a;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #66bb6a 0%, #ef5350 100%);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Lista de doadores */
+        .donors-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .donors-section h2 {
+            color: #2e7d32;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .donors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .donor-item {
+            background: linear-gradient(135deg, #f1f8e9 0%, #ffebee 100%);
+            padding: 15px 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.1em;
+            color: #333;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .empty-donors {
+            text-align: center;
+            color: #999;
+            font-style: italic;
+            padding: 40px;
+            font-size: 1.1em;
+        }
+
+        /* Contadores de doação */
+        .donation-counters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .counter-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .counter-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .counter-title {
+            color: #2e7d32;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .counter-progress {
+            background: #f1f8e9;
+            border-radius: 15px;
+            height: 40px;
+            margin: 20px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .counter-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #66bb6a, #43a047);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: width 1s ease-in-out;
+        }
+
+        .counter-details {
+            color: #666;
+            font-size: 1.1em;
+            margin: 10px 0;
+        }
+
+        .counter-remaining {
+            color: #ef5350;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-top: 15px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #2e7d32;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            text-align: center;
+            animation: modalSlide 0.3s ease-out;
+        }
+
+        @keyframes modalSlide {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            background: #66bb6a;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            .school-name {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎄 Festa de Natal 2025 🎁</h1>
+            <p class="school-name">Escola Municipal de Ensino Fundamental<br>José Mariano Beck</p>
+        </header>
+
+        <div class="event-info">
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-icon">📅</div>
+                    <div class="info-label">Data da Festa</div>
+                    <div class="info-value">11 de Dezembro</div>
+                    <div class="info-value">Quinta-feira</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">🏫</div>
+                    <div class="info-label">Local</div>
+                    <div class="info-value">EMEF José</div>
+                    <div class="info-value">Mariano Beck</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">👧👦</div>
+                    <div class="info-label">Crianças</div>
+                    <div class="info-value">54 Crianças</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-section">
+            <h2>🎉 Sobre a Campanha</h2>
+            <p>Estamos organizando uma festa especial de Natal para as 54 crianças da comunidade! Esta é uma oportunidade de trazer alegria, diversão e muitos momentos felizes para as crianças durante as festas de fim de ano.</p>
+            <p><strong>As crianças estão muito contentes em poder festejar coletivamente!</strong></p>
+            <p>Todos os presentes já possuem padrinhos designados, então sua doação será destinada exclusivamente para os salgadinhos e a torta especial que tornarão esta festa inesquecível.</p>
+            <p><strong>Convite especial:</strong> Você pode fazer parte desta iniciativa! Sua doação, por menor que seja, é muito importante e será utilizada integralmente para a realização desta festa. Cada contribuição ajuda a garantir que todas as 54 crianças tenham uma celebração memorável e cheia de alegria.</p>
+            <p><strong>Para que a festa seja um sucesso, precisamos arrecadar fundos para:</strong></p>
+            <ul>
+                <li><strong>Salgadinhos:</strong> R$ 264,00 - Deliciosos petiscos para as crianças</li>
+                <li><strong>Torta:</strong> R$ 270,00 - Um bolo especial para celebrar</li>
+            </ul>
+        </div>
+
+        <div class="pix-section">
+            <h2>💳 Dados para Doação via PIX</h2>
+            <div class="pix-info">
+                <div class="pix-item">
+                    <div class="pix-label">Telefone</div>
+                    <div class="pix-value">54 9 9196-5712</div>
+                </div>
+                <div class="pix-item">
+                    <div class="pix-label">Titular</div>
+                    <div class="pix-value">Jânini Spall</div>
+                </div>
+                <div class="pix-item">
+                    <div class="pix-label">Banco</div>
+                    <div class="pix-value">Santander</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="donation-form">
+            <h2>🎁 Fazer uma Doação</h2>
+            <p class="form-note">Seu contato não será registrado, apenas seu primeiro nome.</p>
+            <form id="donationForm">
+                <div class="form-group">
+                    <label for="nome">Seu Nome *</label>
+                    <input type="text" id="nome" name="nome" required placeholder="Digite seu nome completo">
+                </div>
+                <div class="form-group">
+                    <label for="contato">Contato (Telefone ou Email)</label>
+                    <input type="text" id="contato" name="contato" placeholder="Opcional">
+                </div>
+                <div class="form-group">
+                    <label for="valor">Valor da Doação (R$) *</label>
+                    <input type="number" id="valor" name="valor" required placeholder="0,00" step="0.01" min="0.01">
+                </div>
+                <button type="submit" class="submit-btn">Contribuir com a Festa 🎁</button>
+            </form>
+        </div>
+
+        <div class="donors-section">
+            <h2>💝 Nossos Queridos Doadores</h2>
+            <div class="donors-grid" id="donorsGrid">
+                <div class="empty-donors">Seja o primeiro a doar e aparecer aqui! 🎄</div>
+            </div>
+        </div>
+
+        <div class="donation-counters">
+            <div class="counter-card">
+                <div class="counter-icon">🥟</div>
+                <h3 class="counter-title">Salgadinhos</h3>
+                <div class="counter-progress">
+                    <div class="counter-fill" id="salgadinho-progress" style="width: 0%">0%</div>
+                </div>
+                <div class="counter-details">
+                    <span id="salgadinho-atual">R$ 0,00</span> de R$ 264,00
+                </div>
+                <div class="counter-remaining">
+                    Faltam <span id="salgadinho-falta">R$ 264,00</span>
+                </div>
+            </div>
+
+            <div class="counter-card">
+                <div class="counter-icon">🎂</div>
+                <h3 class="counter-title">Torta</h3>
+                <div class="counter-progress">
+                    <div class="counter-fill" id="torta-progress" style="width: 0%">0%</div>
+                </div>
+                <div class="counter-details">
+                    <span id="torta-atual">R$ 0,00</span> de R$ 270,00
+                </div>
+                <div class="counter-remaining">
+                    Faltam <span id="torta-falta">R$ 270,00</span>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p style="font-size: 1.3em; margin-bottom: 10px;">💝 Obrigado por fazer parte dessa corrente do bem! 💝</p>
+            <p>Cada doação, por menor que seja, faz uma enorme diferença na vida dessas crianças.</p>
+        </footer>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h2 style="color: #66bb6a; margin-bottom: 20px;">🎉 Doação Registrada!</h2>
+            <p style="font-size: 1.2em; color: #333; line-height: 1.6;" id="modal-text"></p>
+            <button class="close-modal" onclick="closeModal()">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        // Dados de doação
+        let doacoes = {
+            salgadinho: 0,
+            torta: 0
+        };
+
+        const metas = {
+            salgadinho: 264,
+            torta: 270
+        };
+
+        let doadores = [];
+
+        // Criar flocos de neve
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.innerHTML = '❄';
+            snowflake.style.left = Math.random() * 100 + '%';
+            snowflake.style.animationDuration = Math.random() * 3 + 2 + 's';
+            snowflake.style.opacity = Math.random();
+            snowflake.style.fontSize = Math.random() * 10 + 10 + 'px';
+            document.body.appendChild(snowflake);
+
+            setTimeout(() => {
+                snowflake.remove();
+            }, 5000);
+        }
+
+        setInterval(createSnowflake, 300);
+
+        // Atualizar contadores
+        function atualizarContadores() {
+            // Salgadinhos
+            const percSalgadinho = Math.min((doacoes.salgadinho / metas.salgadinho) * 100, 100);
+            const faltaSalgadinho = Math.max(metas.salgadinho - doacoes.salgadinho, 0);
+            
+            document.getElementById('salgadinho-progress').style.width = percSalgadinho + '%';
+            document.getElementById('salgadinho-progress').textContent = Math.round(percSalgadinho) + '%';
+            document.getElementById('salgadinho-atual').textContent = 'R$ ' + doacoes.salgadinho.toFixed(2).replace('.', ',');
+            document.getElementById('salgadinho-falta').textContent = 'R$ ' + faltaSalgadinho.toFixed(2).replace('.', ',');
+
+            // Torta
+            const percTorta = Math.min((doacoes.torta / metas.torta) * 100, 100);
+            const faltaTorta = Math.max(metas.torta - doacoes.torta, 0);
+            
+            document.getElementById('torta-progress').style.width = percTorta + '%';
+            document.getElementById('torta-progress').textContent = Math.round(percTorta) + '%';
+            document.getElementById('torta-atual').textContent = 'R$ ' + doacoes.torta.toFixed(2).replace('.', ',');
+            document.getElementById('torta-falta').textContent = 'R$ ' + faltaTorta.toFixed(2).replace('.', ',');
+        }
+
+        // Atualizar lista de doadores
+        function atualizarDoadores() {
+            const donorsGrid = document.getElementById('donorsGrid');
+            
+            if (doadores.length === 0) {
+                donorsGrid.innerHTML = '<div class="empty-donors">Seja o primeiro a doar e aparecer aqui! 🎄</div>';
+            } else {
+                donorsGrid.innerHTML = doadores.map(nome => 
+                    `<div class="donor-item">🎁 ${nome}</div>`
+                ).join('');
+            }
+        }
+
+        // Formulário
+        document.getElementById('donationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nome = document.getElementById('nome').value.trim();
+            const primeiroNome = nome.split(' ')[0];
+            const valor = parseFloat(document.getElementById('valor').value);
+
+            if (valor > 0) {
+                // Distribuir proporcionalmente
+                const totalMeta = metas.salgadinho + metas.torta;
+                const valorSalgadinho = (valor * metas.salgadinho) / totalMeta;
+                const valorTorta = (valor * metas.torta) / totalMeta;
+
+                doacoes.salgadinho += valorSalgadinho;
+                doacoes.torta += valorTorta;
+
+                // Adicionar doador
+                doadores.push(primeiroNome);
+
+                atualizarContadores();
+                atualizarDoadores();
+
+                const modalText = document.getElementById('modal-text');
+                modalText.innerHTML = `<strong>${primeiroNome}</strong>, muito obrigado pela sua generosa doação de <strong>R$ ${valor.toFixed(2).replace('.', ',')}</strong>! 🎁<br><br>Sua contribuição está ajudando a tornar a festa de Natal dessas 54 crianças muito mais especial! ❤️<br><br>Não se esqueça de fazer o PIX usando os dados acima.`;
+                
+                document.getElementById('modal').style.display = 'flex';
+                document.getElementById('donationForm').reset();
+            }
+        });
+
+        // Modal
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Inicializar
+        atualizarContadores();
+        atualizarDoadores();
+    </script>
+</body>
+</html>
